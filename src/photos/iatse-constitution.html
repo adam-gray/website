@@ -266,11 +266,11 @@
     </div>
   </main>
   <script type="module">
-    import PhotoSwipeLightbox from "vendor/photoswipe/photoswipe-lightbox.esm.min.js";
+    import PhotoSwipeLightbox from "./vendor/photoswipe/photoswipe-lightbox.esm.min.js";
     const lightbox = new PhotoSwipeLightbox({
       gallery: "#gallery",
       children: "a",
-      pswpModule: () => import("vendor/photoswipe/photoswipe.esm.min.js")
+      pswpModule: () => import("./vendor/photoswipe/photoswipe.esm.min.js")
     });
     lightbox.init();
   </script>

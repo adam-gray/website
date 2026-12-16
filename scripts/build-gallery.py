@@ -87,6 +87,18 @@ def rel_href(target: Path, start_dir: Path) -> str:
     return Path(os.path.relpath(target, start_dir)).as_posix()
 
 
+def module_specifier(path: str) -> str:
+    """Ensure a relative browser module specifier is valid (not a bare name)."""
+    if (
+        path.startswith("./")
+        or path.startswith("../")
+        or path.startswith("/")
+        or "://" in path
+    ):
+        return path
+    return "./" + path
+
+
 def choose_tool(requested: str) -> str:
     if requested != "auto":
         if not shutil.which(requested):
@@ -720,8 +732,8 @@ def main() -> int:
         vendor_rel = rel_href(html_dir / "vendor" / "photoswipe", page_parent).rstrip("/")
         vendor_prefix = f"{vendor_rel}/" if vendor_rel != "." else ""
         pswp_css_href = vendor_prefix + "photoswipe.css"
-        pswp_lightbox_href = vendor_prefix + "photoswipe-lightbox.esm.min.js"
-        pswp_core_href = vendor_prefix + "photoswipe.esm.min.js"
+        pswp_lightbox_href = module_specifier(vendor_prefix + "photoswipe-lightbox.esm.min.js")
+        pswp_core_href = module_specifier(vendor_prefix + "photoswipe.esm.min.js")
 
         base = (args.image_base_url or DEFAULT_IMAGE_BASE_URL).rstrip("/")
         album_base_url = f"{base}/{quote(remote_subpath, safe='/')}"
