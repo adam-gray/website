@@ -340,16 +340,16 @@ GALLERY_CSS = """\
 }
 
 .gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-  gap: 12px;
+  columns: 220px;
+  column-gap: 12px;
 }
 
 .gallery-grid .responsive {
   float: none;
   width: auto;
   padding: 0;
-  margin: 0;
+  margin: 0 0 12px;
+  break-inside: avoid;
 }
 
 .gallery-grid .clearfix {
@@ -357,7 +357,7 @@ GALLERY_CSS = """\
 }
 
 .gallery {
-  height: 100%;
+  break-inside: avoid;
 }
 
 .gallery a {
@@ -366,6 +366,8 @@ GALLERY_CSS = """\
 
 .gallery img {
   display: block;
+  width: 100%;
+  height: auto;
 }
 
 .gallery .desc {
